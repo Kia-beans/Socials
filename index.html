@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kia_Beans✨</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Quicksand',sans-serif;
+}
+
+body{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: linear-gradient(-45deg,#ffe6f0,#ffd1dc,#ffb3c6,#ffc2d1);
+  background-size:400% 400%;
+  animation: gradientShift 12s ease infinite;
+  overflow:hidden;
+  position:relative;
+}
+
+@keyframes gradientShift{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* Floating Aesthetic Particles */
+.particle{
+  position:absolute;
+  font-size:1.5rem;
+  opacity:0.7;
+  animation: floatUp linear infinite;
+  pointer-events:none;
+}
+
+@keyframes floatUp{
+  0%{transform:translateY(110vh) rotate(0deg);opacity:0;}
+  20%{opacity:0.8;}
+  100%{transform:translateY(-10vh) rotate(360deg);opacity:0;}
+}
+
+/* Glass Card */
+.card{
+  backdrop-filter: blur(25px);
+  background: rgba(255,255,255,0.25);
+  border:1px solid rgba(255,255,255,0.4);
+  border-radius:40px;
+  padding:3rem 3rem 2.5rem;
+  text-align:center;
+  box-shadow:0 30px 80px rgba(0,0,0,0.25);
+  animation:fadeIn 1.5s ease forwards;
+  position:relative;
+  z-index:10;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(30px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* Profile Pic */
+.profile-pic{
+  width:150px;
+  height:150px;
+  border-radius:50%;
+  object-fit:cover;
+  border:5px solid rgba(255,255,255,0.8);
+  box-shadow:0 15px 40px rgba(0,0,0,0.35);
+  margin-bottom:1.5rem;
+  transition:0.5s ease;
+}
+
+.profile-pic:hover{
+  transform:scale(1.1) rotate(5deg);
+  box-shadow:0 0 40px #fff;
+}
+
+/* Title */
+h1{
+  font-size:3rem;
+  font-weight:700;
+  color:#5a2e1d;
+  margin-bottom:0.4rem;
+  text-shadow:0 5px 20px rgba(0,0,0,0.25);
+  animation:floatTitle 5s ease-in-out infinite;
+}
+
+@keyframes floatTitle{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-8px);}
+}
+
+p{
+  font-size:1.2rem;
+  margin-bottom:2rem;
+  color:#5a2e1d;
+}
+
+/* Buttons */
+.social-links{
+  display:flex;
+  flex-direction:column;
+  gap:1.2rem;
+}
+
+.social-links a{
+  padding:1rem 2rem;
+  border-radius:40px;
+  text-decoration:none;
+  font-weight:600;
+  color:white;
+  font-size:1.15rem;
+  position:relative;
+  overflow:hidden;
+  transition:0.4s ease;
+  box-shadow:0 10px 35px rgba(0,0,0,0.25);
+}
+
+.social-links a::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-100%;
+  width:100%;
+  height:100%;
+  background:linear-gradient(120deg,transparent,rgba(255,255,255,0.6),transparent);
+  transition:0.6s;
+}
+
+.social-links a:hover::before{
+  left:100%;
+}
+
+.social-links a:hover{
+  transform:scale(1.1);
+  box-shadow:0 15px 45px rgba(0,0,0,0.35);
+}
+
+/* Button Colors */
+.discord{background:linear-gradient(45deg,#7289da,#99aab5);}
+.tiktok{background:linear-gradient(45deg,#69C9D0,#EE1D52);}
+.youtube{background:linear-gradient(45deg,#ff0000,#ff6b6b);}
+.twitch{background:linear-gradient(45deg,#9146FF,#c084fc);}
+
+/* Footer */
+footer{
+  margin-top:2.5rem;
+  color:#5a2e1d;
+  font-size:1rem;
+  opacity:0.8;
+}
+
+/* Responsive */
+@media(max-width:500px){
+  .card{padding:2rem;}
+  h1{font-size:2.2rem;}
+  .profile-pic{width:120px;height:120px;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<img src="Smile.png" alt="Kia Beans Profile" class="profile-pic">
+
+<h1>Kia_Beans✨</h1>
+<p>All my socials 💞</p>
+
+<div class="social-links">
+<a class="discord" href="https://discord.com/invite/5RkpFtfJr4" target="_blank">Discord</a>
+<a class="tiktok" href="https://www.tiktok.com/@kia_beans" target="_blank">TikTok</a>
+<a class="youtube" href="https://youtube.com/@kia_marieee?si=KO6ji4D6Zu8xJaCh" target="_blank">YouTube</a>
+<a class="twitch" href="https://www.twitch.tv/kia_beanss" target="_blank">Twitch</a>
+</div>
+
+<footer>
+Leave a Follow 🫘💖
+</footer>
+
+</div>
+
+<script>
+const particles = ["🫘","✨","🌸","💖","🎀","🫧","💕"];
+for(let i=0;i<40;i++){
+  const particle=document.createElement("div");
+  particle.classList.add("particle");
+  particle.innerText=particles[Math.floor(Math.random()*particles.length)];
+  particle.style.left=Math.random()*100+"vw";
+  particle.style.animationDuration=(6+Math.random()*8)+"s";
+  particle.style.fontSize=(1+Math.random()*2)+"rem";
+  document.body.appendChild(particle);
+}
+</script>
+
+</body>
+</html>
